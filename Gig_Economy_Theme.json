@@ -1,0 +1,19 @@
+{
+  "name": "Gig Economy | Navy and Teal",
+  "dataColors": [
+    "#128477",
+    "#375A7F",
+    "#7598AC",
+    "#D6A04B",
+    "#64748B",
+    "#56B7A5",
+    "#A45F50",
+    "#B5C8D8"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#132B40",
+  "tableAccent": "#128477",
+  "good": "#128477",
+  "neutral": "#D6A04B",
+  "bad": "#A45F50"
+}
