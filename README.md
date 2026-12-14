@@ -15,7 +15,7 @@ The analysis uses rideshare records, not my personal delivery records. The finan
 ## Results at a glance
 
 |Metric|September 2026|
-|-|-:|
+|---|---:|
 |Cleaned trips|20,984,882|
 |Total gross driver earnings across all trips|$492,927,537.66|
 |Gross earnings per passenger-trip hour|$68.56|
@@ -40,7 +40,7 @@ Flushing Meadows-Corona Park ranked first in monthly gross earnings per passenge
 The [2026 US Open concluded on September 13](https://www.usopen.org/en_US/news/articles/2025-12-11/2026_us_open_tournament_dates.html). I compared average daily pickups at 11 PM from September 1–13 with September 14–30, using LaGuardia and the rest of NYC as comparison groups.
 
 |Location|Sep 1–13 daily pickups at 11 PM|Sep 14–30|Change|
-|-|-:|-:|-:|
+|---|---:|---:|---:|
 |Flushing Meadows|400.23|32.82|-91.8%|
 |LaGuardia Airport|920.38|973.06|+5.7%|
 |NYC excluding Flushing Meadows|32,669.77|31,201.06|-4.5%|
@@ -51,48 +51,48 @@ Under the same financial assumptions after the event, LaGuardia's modeled earnin
 
 **Recommendation:** Evaluate pickup consistency, temporary events and costs before using high historical earnings to select driving locations. Validate the assumptions with real driver working-time and mileage records before operational use.
 
-!\[Event Impact and Earnings Reliability](screenshots/event\_impact.png)
+![Event Impact and Earnings Reliability](screenshots/event_impact.png)
 
 ## Dashboard
 
-### 1\. Earnings Overview
+### 1. Earnings Overview
 
 Overall KPIs, pickup-hour and weekday earnings, a heatmap, and filters for borough, trip distance and pickup date.
 
-!\[Earnings Overview](screenshots/earnings\_overview.png)
+![Earnings Overview](screenshots/earnings_overview.png)
 
-### 2\. Location \& Trip Strategy
+### 2. Location & Trip Strategy
 
 Top pickup zones by earnings and volume, with comparisons of hourly and per-mile earnings across distance categories.
 
-!\[Location and Trip Strategy](screenshots/location\_strategy.png)
+![Location and Trip Strategy](screenshots/location_strategy.png)
 
-### 3\. Profitability \& Tipping
+### 3. Profitability & Tipping
 
 Estimated vehicle expenses, adjusted earnings, tipping patterns and a cost-per-mile What-if parameter. This original page applies expenses to recorded trip miles only.
 
-!\[Profitability and Tipping](screenshots/profitability\_tipping.png)
+![Profitability and Tipping](screenshots/profitability_tipping.png)
 
-### 4\. Geographic \& Population Analysis
+### 4. Geographic & Population Analysis
 
 An interactive population-density map and scatterplot examining the relationship between estimated residential population and pickup activity. Airports illustrate the importance of non-residential activity.
 
-!\[Geographic and Population Analysis](screenshots/geographic\_population.png)
+![Geographic and Population Analysis](screenshots/geographic_population.png)
 
-### 5\. Driver Strategy \& Profitability
+### 5. Driver Strategy & Profitability
 
 Three adjustable assumptions model working-hour earnings and vehicle costs. Location-hour combinations are ranked by estimated earnings after vehicle costs, subject to at least 100 pickups during the selected hour on 24 of 30 days. Under the default assumptions, LaGuardia at midnight ($49.77/hour) and Times Square at 5 AM ($49.19/hour) led the qualifying combinations.
 
-!\[Driver Strategy and Profitability](screenshots/driver\_strategy.png)
+![Driver Strategy and Profitability](screenshots/driver_strategy.png)
 
-### 6\. Event Impact \& Earnings Reliability
+### 6. Event Impact & Earnings Reliability
 
 The case study above combines the initial earnings ranking, daily pickup trends, comparison locations and post-event financial scenarios into a decision-focused narrative.
 
 ## Technical methodology
 
 |Stage|Approach|
-|-|-|
+|---|---|
 |Cleaning|Checked missing values, dates, invalid distances and durations, negative compensation and exact duplicates; retained 20,984,882 of 20,987,681 original rows.|
 |Outlier sensitivity|Compared the main dataset with illustrative caps on mileage, duration, pay and tips; retained otherwise valid extreme trips.|
 |Aggregation|Grouped by pickup date, weekday, hour, zone and distance category into 697,239 rows, a 96.68% reduction while preserving trip counts, earnings, mileage and tipped-trip counts.|
@@ -113,7 +113,7 @@ This does not establish exact residential counts. The approach assumes proportio
 Let `G` be total driver pay plus recorded tips, `H` be recorded passenger-trip hours, `M` be recorded trip miles, `u` be the assumed fraction of working time spent with passengers, `m` the assumed fraction of total miles driven with passengers, and `c` the estimated cost per total mile.
 
 |Metric|Calculation|
-|-|-|
+|---|---|
 |Gross earnings per passenger-trip hour|G / H|
 |Gross earnings per recorded mile|G / M|
 |Tipping rate|Trips with positive recorded tips / all trips|
@@ -127,59 +127,59 @@ Earnings ratios use aggregate totals, not averages of individual trip-level rati
 ## Data sources
 
 |Source|Input|
-|-|-|
-|[NYC Taxi \& Limousine Commission](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page)|September 2026 High Volume For-Hire Vehicle trip Parquet, taxi zone lookup CSV and official taxi zone shapefile|
-|[2024 Census TIGER/Line shapefiles](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2024.html)|New York State Census tracts (`tl\_2024\_36\_tract.zip`)|
+|---|---|
+|[NYC Taxi & Limousine Commission](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page)|September 2026 High Volume For-Hire Vehicle trip Parquet, taxi zone lookup CSV and official taxi zone shapefile|
+|[2024 Census TIGER/Line shapefiles](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2024.html)|New York State Census tracts (`tl_2024_36_tract.zip`)|
 |[2020–2024 ACS five-year summary files](https://www.census.gov/programs-surveys/acs/data/summary-file.2024.html)|B01003 total population ([data file](https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat))|
 |[Official US Open tournament dates](https://www.usopen.org/en_US/news/articles/2025-12-11/2026_us_open_tournament_dates.html)|September 13 event cutoff|
 
 ## Reproduce the analysis
 
-The original [`analysis.sql`](analysis.sql) builds the aggregated trip dataset. [`analysis\_v2.sql`](analysis_v2.sql) extends it with population integration, geographic validation, statistical analysis, reliability metrics, financial scenarios and event comparisons. Both scripts have been run locally; the V2 reconstruction matched the principal dashboard results in a separate DuckDB database (December 2026, DuckDB v2.0.1).
+The original [`analysis.sql`](analysis.sql) builds the aggregated trip dataset. [`analysis_v2.sql`](analysis_v2.sql) extends it with population integration, geographic validation, statistical analysis, reliability metrics, financial scenarios and event comparisons. Both scripts have been run locally; the V2 reconstruction matched the principal dashboard results in a separate DuckDB database (December 2026, DuckDB v2.0.1).
 
 1. Install the [DuckDB CLI](https://duckdb.org/install?environment=cli). Download the source files listed above, extract both shapefile archives with all companion files, and rename the ACS `.dat` file to `acsdt5y2024-b01003.txt` without altering its contents. Arrange the files as follows:
 
-```text
+   ```text
    project/
    ├── analysis.sql
-   ├── analysis\_v2.sql
-   ├── fhvhv\_tripdata\_2026-09.parquet
-   ├── taxi\_zone\_lookup.csv
+   ├── analysis_v2.sql
+   ├── fhvhv_tripdata_2026-09.parquet
+   ├── taxi_zone_lookup.csv
    ├── acsdt5y2024-b01003.txt
-   ├── taxi\_zones/
-   │   └── taxi\_zones.shp (+ companion files)
-   └── tl\_2024\_36\_tract/
-       └── tl\_2024\_36\_tract.shp (+ companion files)
+   ├── taxi_zones/
+   │   └── taxi_zones.shp (+ companion files)
+   └── tl_2024_36_tract/
+       └── tl_2024_36_tract.shp (+ companion files)
    ```
 
 2. From a terminal in that folder, start `duckdb :memory:` and run:
 
-```text
+   ```text
    .bail on
    .read analysis.sql
    .quit
    ```
 
-   This produces `dashboard\_data\_rebuilt.csv`.
+   This produces `dashboard_data_rebuilt.csv`.
 
-3. Start `duckdb gig\_economy\_v2\_reproduced.duckdb` using a **new** database filename if that database already exists. Run:
+3. Start `duckdb gig_economy_v2_reproduced.duckdb` using a **new** database filename if that database already exists. Run:
 
-```text
+   ```text
    .bail on
-   .read analysis\_v2.sql
+   .read analysis_v2.sql
    .quit
    ```
 
    The V2 script installs/loads the spatial extension and creates separate reconstructed dimension, zone-hour and GeoJSON outputs. Internet access may be needed for the extension. Use a fresh database for each full rerun because the script creates named tables.
 
-4. View the supplied `.pbix` in Power BI Desktop without refreshing to explore the saved imported data. To refresh on another computer, repoint existing Power Query inputs to the rebuilt trip CSV, `taxi\_zone\_dimension\_v2\_reproduced.csv` and `zone\_hourly\_strategy\_v2\_reproduced.csv`. Use `taxi\_zones\_v2\_reproduced.geojson` if reconfiguring the custom map. Retain existing data types, transformations and relationships. The saved report already contains the original map configuration and DAX measures.
+4. View the supplied `.pbix` in Power BI Desktop without refreshing to explore the saved imported data. To refresh on another computer, repoint existing Power Query inputs to the rebuilt trip CSV, `taxi_zone_dimension_v2_reproduced.csv` and `zone_hourly_strategy_v2_reproduced.csv`. Use `taxi_zones_v2_reproduced.geojson` if reconfiguring the custom map. Retain existing data types, transformations and relationships. The saved report already contains the original map configuration and DAX measures.
 
 Large raw datasets, local DuckDB databases and intermediate exports are not required for viewing the supplied report. Source files can be downloaded separately for reproduction.
 
 ### Reproduction checks
 
 |Check|Matched result|
-|-|-:|
+|---|---:|
 |Aggregated rows|697,239|
 |Preserved trips|20,984,882|
 |Recorded miles|105,271,339.95|
